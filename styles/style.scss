@@ -1,0 +1,97 @@
+@import "variables";
+@import "mixins";
+
+body {
+  font-family: $font-stack;
+  color: $text-color;
+  background-color: $background-color;
+  margin: 0;
+  padding: 2rem;
+}
+
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background-color: $main-color;
+  color: white;
+  border: none;
+  border-radius: $border-radius;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background-color: darken($main-color, 10%);
+  }
+
+  body.dark & {
+    background-color: $main-color-dark;
+
+    &:hover {
+      background-color: darken($main-color-dark, 10%);
+    }
+  }
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $gap;
+
+  @media (max-width: $tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include card-style($main-color);
+  text-align: center;
+  transition: all 0.3s;
+
+  img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    margin: 0.5rem 0;
+  }
+
+  button {
+    background-color: $main-color;
+    color: white;
+    border: none;
+    border-radius: $border-radius;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: darken($main-color, 10%);
+    }
+  }
+}
+
+body.dark {
+  background-color: $background-color-dark;
+  color: $text-color-dark;
+
+  .card {
+    @include card-style($main-color-dark);
+    background-color: lighten($background-color-dark, 5%);
+
+    button {
+      background-color: $main-color-dark;
+
+      &:hover {
+        background-color: darken($main-color-dark, 10%);
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="/styles/style.css">
+
+<body class="dark"> 
+    <button id="theme-toggle">Сменить тему</button>
+  <div class="profile-grid">
+    <div class="card">
+      <img src="https://static.tildacdn.com/tild3262-3436-4632-a233-643461353430/1.jpg" alt="Аватар">
+      <h2>Иван Иванов</h2>
+      <button>Подписаться</button>
+    </div>
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBDXAqYFOdTuiT27iFhwDVIsxdlImFagPFQw&s" alt="Аватар">
+      <h2>Мария Смирнова</h2>
+      <button>Написать</button>
+    </div>
+    <div class="card">
+      <img src="https://pravo.ru/store/images/4/23593.jpg" alt="Аватар">
+      <h2>Алексей Петров</h2>
+      <button>Подробнее</button>
+    </div>
+  </div>
+</body>
+<script>
+  const toggleButton = document.getElementById('theme-toggle');
+
+toggleButton.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+
+  if (document.body.classList.contains('dark')) {
+    toggleButton.textContent = 'Светлая тема';
+  } else {
+    toggleButton.textContent = 'Тёмная тема';
+  }
+});
+
+</script>
